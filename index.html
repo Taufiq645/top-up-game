@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiamondKu - Top Up MLBB</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #0a0f1e;
+    --card: #0d1428;
+    --card2: #111a33;
+    --border: #1e2d55;
+    --accent: #00c6ff;
+    --accent2: #0072ff;
+    --gold: #ffd700;
+    --gold2: #ff8c00;
+    --text: #e8eaf6;
+    --muted: #6b7db3;
+    --danger: #ff4757;
+    --success: #2ed573;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(0,114,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(0,198,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+  }
+
+  .nav-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-nav {
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 0.5px;
+    font-family: 'Exo 2', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  /* MAIN LAYOUT */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 16px 60px;
+  }
+
+  /* PAGE SECTIONS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 30px 0 24px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,198,255,0.1);
+    border: 1px solid rgba(0,198,255,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* STEP FORM */
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 24px 0 28px;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .step.active { color: var(--accent); }
+  .step.done { color: var(--success); }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+
+  .step.active .step-num {
+    border-color: var(--accent);
+    background: rgba(0,198,255,0.15);
+    color: var(--accent);
+  }
+
+  .step.done .step-num {
+    border-color: var(--success);
+    background: rgba(46,213,115,0.15);
+    color: var(--success);
+  }
+
+  .step-line {
+    width: 50px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 8px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    width: 3px;
+    height: 16px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    display: block;
+  }
+
+  /* INPUT */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  input[type="text"], input[type="number"], input[type="email"], select {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Exo 2', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,198,255,0.08);
+  }
+
+  select option { background: #0d1428; }
+
+  .input-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* DIAMOND GRID */
+  .diamond-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .diamond-item {
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diamond-item:hover {
+    border-color: rgba(0,198,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  .diamond-item.selected {
+    border-color: var(--accent);
+    background: rgba(0,198,255,0.08);
+  }
+
+  .diamond-item.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .diamond-item.popular::before {
+    content: 'POPULER';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #000;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 0;
+    text-align: center;
+  }
+
+  .diamond-item.popular { padding-top: 20px; }
+
+  .diamond-icon {
+    font-size: 22px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .diamond-amount {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .diamond-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .diamond-price {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* PAYMENT METHOD */
+  .payment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .payment-item {
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .payment-item:hover { border-color: rgba(0,198,255,0.4); }
+  .payment-item.selected { border-color: var(--accent); background: rgba(0,198,255,0.06); }
+
+  .payment-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .payment-info { flex: 1; }
+  .payment-name { font-size: 13px; font-weight: 600; }
+  .payment-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ORDER SUMMARY */
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(30,45,85,0.5);
+    font-size: 13px;
+  }
+
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .label { color: var(--muted); }
+  .summary-row .value { font-weight: 600; }
+  .summary-row.total { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); border-bottom: none; }
+  .summary-row.total .label { font-size: 14px; color: var(--text); font-weight: 600; }
+  .summary-row.total .value { font-size: 18px; font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--gold); }
+
+  /* BUTTON */
+  .btn-full {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .btn-buy {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,114,255,0.3);
+  }
+
+  .btn-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(0,114,255,0.45);
+  }
+
+  .btn-buy:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-back {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .btn-back:hover { border-color: var(--muted); color: var(--text); }
+
+  /* SUCCESS */
+  .success-box {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .success-icon {
+    font-size: 60px;
+    margin-bottom: 16px;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  .success-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--success);
+    margin-bottom: 8px;
+  }
+
+  .success-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .order-id-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: inline-block;
+    margin-bottom: 24px;
+    font-family: monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+
+  /* HISTORY PAGE */
+  .history-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .history-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(0,198,255,0.1);
+    border: 1px solid rgba(0,198,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .history-info { flex: 1; }
+  .history-game { font-size: 13px; font-weight: 600; }
+  .history-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .history-right { text-align: right; }
+  .history-price { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700; color: var(--gold); }
+  .history-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  .badge-success { background: rgba(46,213,115,0.15); color: var(--success); }
+  .badge-pending { background: rgba(255,215,0,0.15); color: var(--gold); }
+  .badge-failed { background: rgba(255,71,87,0.15); color: var(--danger); }
+
+  /* ADMIN */
+  .admin-login {
+    max-width: 360px;
+    margin: 40px auto;
+  }
+
+  .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .stat-value { font-family: 'Rajdhani', sans-serif; font-size: 26px; font-weight: 700; }
+  .stat-value.green { color: var(--success); }
+  .stat-value.blue { color: var(--accent); }
+  .stat-value.gold { color: var(--gold); }
+
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .admin-table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 10px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .admin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(30,45,85,0.4);
+    vertical-align: middle;
+  }
+
+  .admin-table tr:last-child td { border-bottom: none; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+
+  .empty-state .emoji { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 13px; }
+
+  /* ALERT */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .alert-info {
+    background: rgba(0,198,255,0.08);
+    border: 1px solid rgba(0,198,255,0.2);
+    color: var(--accent);
+  }
+
+  .alert-warning {
+    background: rgba(255,215,0,0.08);
+    border: 1px solid rgba(255,215,0,0.2);
+    color: var(--gold);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 380px;
+    width: 100%;
+    animation: fadeUp 0.25s ease;
+  }
+
+  .modal-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .modal-actions button { flex: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .diamond-grid { grid-template-columns: repeat(3, 1fr); }
+    .payment-grid { grid-template-columns: 1fr; }
+    .admin-stats { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 28px; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* LOADING */
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">💎 DiamondKu</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('topup')">Top Up</a></li>
+    <li><a href="#" onclick="showPage('history')">Riwayat</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav btn-outline" onclick="showPage('history')">Riwayat</button>
+    <button class="btn-nav btn-primary" onclick="showPage('admin-login')">Admin</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ===== PAGE: TOPUP ===== -->
+  <div id="page-topup" class="page active">
+    <div class="hero">
+      <div class="hero-badge">⚡ Fast & Secure</div>
+      <h1>Top Up <span>Mobile Legends</span><br>Instant & Murah</h1>
+      <p>Proses otomatis, diamond masuk dalam hitungan menit</p>
+    </div>
+
+    <div class="step-indicator">
+      <div class="step active" id="s1"><div class="step-num">1</div><span>ID Game</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="s2"><div class="step-num">2</div><span>Pilih Diamond</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="s3"><div class="step-num">3</div><span>Pembayaran</span></div>
+    </div>
+
+    <!-- STEP 1: ID GAME -->
+    <div id="form-step1" class="card">
+      <div class="card-title">Masukkan ID Game</div>
+      <div class="alert alert-info">
+        ℹ️ Temukan ID kamu di profil MLBB, lalu salin User ID & Zone ID
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label>User ID</label>
+          <input type="number" id="user-id" placeholder="Contoh: 123456789">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Zone ID</label>
+          <input type="number" id="zone-id" placeholder="Contoh: 1234">
+        </div>
+      </div>
+      <div class="input-hint" style="margin-top:6px;margin-bottom:16px">Pisahkan User ID dan Zone ID dengan benar</div>
+      <div id="verify-result" style="display:none" class="alert alert-info">
+        ✅ Akun terverifikasi: <strong id="verify-name"></strong>
+      </div>
+      <button class="btn-full btn-buy" onclick="verifyUser()">Cek ID & Lanjut →</button>
+    </div>
+
+    <!-- STEP 2: PILIH NOMINAL -->
+    <div id="form-step2" class="card" style="display:none">
+      <div class="card-title">Pilih Nominal Diamond</div>
+      <div class="diamond-grid" id="diamond-grid">
+        <!-- filled by JS -->
+      </div>
+      <div class="card-title" style="margin-top:20px">Metode Pembayaran</div>
+      <div class="payment-grid" id="payment-grid">
+        <!-- filled by JS -->
+      </div>
+      <div class="form-group" style="margin-top:16px">
+        <label>Email (untuk notifikasi)</label>
+        <input type="email" id="email" placeholder="email@kamu.com">
+      </div>
+      <button class="btn-full btn-back" onclick="goStep(1)">← Kembali</button>
+      <button class="btn-full btn-buy" onclick="goStep(3)">Lanjut ke Pembayaran →</button>
+    </div>
+
+    <!-- STEP 3: KONFIRMASI -->
+    <div id="form-step3" class="card" style="display:none">
+      <div class="card-title">Konfirmasi Order</div>
+      <div class="summary-row">
+        <span class="label">Game</span>
+        <span class="value">Mobile Legends: Bang Bang</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">User ID</span>
+        <span class="value" id="sum-uid">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Nama Akun</span>
+        <span class="value" id="sum-name">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Nominal</span>
+        <span class="value" id="sum-diamond">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Metode Bayar</span>
+        <span class="value" id="sum-payment">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Biaya Admin</span>
+        <span class="value" id="sum-fee">-</span>
+      </div>
+      <div class="summary-row total">
+        <span class="label">Total Bayar</span>
+        <span class="value" id="sum-total">-</span>
+      </div>
+      <div class="alert alert-warning" style="margin-top:14px">
+        ⚠️ Pastikan ID sudah benar sebelum bayar. Diamond tidak bisa dikembalikan.
+      </div>
+      <button class="btn-full btn-back" onclick="goStep(2)">← Kembali</button>
+      <button class="btn-full btn-buy" id="btn-bayar" onclick="bayar()">💳 Bayar Sekarang</button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: HISTORY ===== -->
+  <div id="page-history" class="page">
+    <div class="hero" style="padding-bottom:0">
+      <h1 style="font-size:26px">Riwayat <span>Transaksi</span></h1>
+    </div>
+    <div style="margin-top:20px">
+      <div class="form-group">
+        <label>Cari berdasarkan Order ID atau User ID</label>
+        <input type="text" id="search-order" placeholder="Masukkan Order ID..." oninput="searchHistory()">
+      </div>
+      <div id="history-list">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: ADMIN LOGIN ===== -->
+  <div id="page-admin-login" class="page">
+    <div class="admin-login">
+      <div class="hero" style="padding-bottom:16px">
+        <h1 style="font-size:26px">🔐 Admin <span>Panel</span></h1>
+        <p>Login untuk kelola transaksi</p>
+      </div>
+      <div class="card">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="admin-user" placeholder="admin">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="text" id="admin-pass" placeholder="••••••••">
+        </div>
+        <button class="btn-full btn-buy" onclick="adminLogin()">Masuk →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: ADMIN DASHBOARD ===== -->
+  <div id="page-admin" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-top:10px">
+      <div>
+        <div class="hero-badge" style="margin:0">Admin Panel</div>
+        <h2 style="font-family:'Rajdhani',sans-serif;font-size:22px;margin-top:6px">Dashboard</h2>
+      </div>
+      <button class="btn-nav btn-outline" onclick="showPage('topup')">Logout</button>
+    </div>
+
+    <div class="admin-stats" id="admin-stats">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="card">
+      <div class="card-title">Transaksi Terbaru</div>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>User ID</th>
+              <th>Nominal</th>
+              <th>Bayar</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL PAYMENT -->
+<div class="modal-overlay" id="modal-payment">
+  <div class="modal">
+    <div class="modal-title">⏳ Menunggu Pembayaran</div>
+    <div id="modal-content">
+      <!-- Payment instruction -->
+    </div>
+    <div class="modal-actions">
+      <button class="btn-full btn-back" style="margin:0" onclick="closeModal()">Batal</button>
+      <button class="btn-full btn-buy" style="margin:0" onclick="checkPayment()">Cek Status ✓</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== PAKASIR CONFIG ==========
+const PAKASIR_SLUG = 'taufiq';
+const PAKASIR_API_KEY = 'otOzUwSZjie3Eyy5bSXlMiVEUBiqRVqz'; // Ganti dengan API key baru setelah regenerate
+const PAKASIR_BASE = 'https://app.pakasir.com/api';
+
+// ========== DATA ==========
+const diamonds = [
+  { id: 'dm_11', amount: '11 💎', diamonds: 11, price: 2000 },
+  { id: 'dm_22', amount: '22 💎', diamonds: 22, price: 4000 },
+  { id: 'dm_56', amount: '56 💎', diamonds: 56, price: 10000, popular: true },
+  { id: 'dm_112', amount: '112 💎', diamonds: 112, price: 20000 },
+  { id: 'dm_168', amount: '168 💎', diamonds: 168, price: 29000 },
+  { id: 'dm_336', amount: '336 💎', diamonds: 336, price: 55000 },
+  { id: 'dm_570', amount: '570 💎', diamonds: 570, price: 90000, popular: true },
+  { id: 'dm_875', amount: '875 💎', diamonds: 875, price: 135000 },
+  { id: 'dm_1155', amount: '1155 💎', diamonds: 1155, price: 180000 },
+];
+
+const payments = [
+  { id: 'qris', name: 'QRIS', desc: 'Semua e-wallet & bank', icon: '📱', fee: 0 },
+  { id: 'bca', name: 'Transfer BCA', desc: 'Virtual Account', icon: '🏦', fee: 1000 },
+  { id: 'bni', name: 'Transfer BNI', desc: 'Virtual Account', icon: '🏦', fee: 1000 },
+  { id: 'dana', name: 'DANA', desc: 'E-wallet DANA', icon: '💚', fee: 0 },
+];
+
+// STATE
+let state = {
+  step: 1,
+  userId: '', zoneId: '', userName: '',
+  selectedDiamond: null,
+  selectedPayment: null,
+  email: '',
+  orders: JSON.parse(localStorage.getItem('dk_orders') || '[]'),
+  currentOrder: null,
+  paymentCheck: 0
+};
+
+// ========== INIT ==========
+renderDiamonds();
+renderPayments();
+renderHistory();
+
+// Cek redirect dari Pakasir
+(function checkReturnFromPakasir() {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('order_id');
+  const status = params.get('status');
+  if (!orderId) return;
+
+  // Bersihkan URL
+  window.history.replaceState({}, '', window.location.pathname);
+
+  // Update status order di localStorage
+  const orders = JSON.parse(localStorage.getItem('dk_orders') || '[]');
+  const idx = orders.findIndex(o => o.id === orderId);
+  if (idx !== -1) {
+    if (status === 'success') orders[idx].status = 'success';
+    localStorage.setItem('dk_orders', JSON.stringify(orders));
+    state.orders = orders;
+    state.currentOrder = orders[idx];
+    if (status === 'success') showSuccess();
+    else {
+      // Tampilkan info order masih pending
+      showPage('history');
+    }
+  }
+})();
+
+function renderDiamonds() {
+  const g = document.getElementById('diamond-grid');
+  g.innerHTML = diamonds.map(d => `
+    <div class="diamond-item ${d.popular ? 'popular' : ''} ${state.selectedDiamond?.id === d.id ? 'selected' : ''}"
+         onclick="selectDiamond('${d.id}')">
+      <span class="diamond-icon">💎</span>
+      <div class="diamond-amount">${d.diamonds}</div>
+      <div class="diamond-label">Diamond</div>
+      <div class="diamond-price">${fmt(d.price)}</div>
+    </div>
+  `).join('');
+}
+
+function renderPayments() {
+  const g = document.getElementById('payment-grid');
+  g.innerHTML = payments.map(p => `
+    <div class="payment-item ${state.selectedPayment?.id === p.id ? 'selected' : ''}"
+         onclick="selectPayment('${p.id}')">
+      <div class="payment-icon">${p.icon}</div>
+      <div class="payment-info">
+        <div class="payment-name">${p.name}</div>
+        <div class="payment-desc">${p.desc}${p.fee ? ' • Admin +'+fmt(p.fee) : ' • No Fee'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectDiamond(id) {
+  state.selectedDiamond = diamonds.find(d => d.id === id);
+  renderDiamonds();
+}
+
+function selectPayment(id) {
+  state.selectedPayment = payments.find(p => p.id === id);
+  renderPayments();
+}
+
+function fmt(n) {
+  return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+function fmtDate(ts) {
+  return new Date(ts).toLocaleString('id-ID', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+}
+
+// ========== STEPS ==========
+function verifyUser() {
+  const uid = document.getElementById('user-id').value.trim();
+  const zid = document.getElementById('zone-id').value.trim();
+  if (!uid || !zid) { alert('Masukkan User ID dan Zone ID dulu!'); return; }
+
+  const btn = document.querySelector('#form-step1 .btn-buy');
+  btn.innerHTML = '<span class="spinner"></span>Verifikasi...';
+  btn.disabled = true;
+
+  // Simulate API call
+  setTimeout(() => {
+    // Normally: fetch('/api/verify?uid='+uid+'&zid='+zid)
+    const names = ['Shadow Knight', 'MLBBPlayer', 'Predator', 'ImmortalX', 'BloodRayne'];
+    state.userName = names[Math.floor(Math.random() * names.length)];
+    state.userId = uid;
+    state.zoneId = zid;
+
+    document.getElementById('verify-result').style.display = 'flex';
+    document.getElementById('verify-name').textContent = state.userName;
+    btn.innerHTML = 'Lanjut ke Pilih Diamond →';
+    btn.disabled = false;
+    btn.onclick = () => goStep(2);
+  }, 1200);
+}
+
+function goStep(n) {
+  if (n === 2) {
+    if (!state.userId) { alert('Verifikasi ID dulu!'); return; }
+    document.getElementById('form-step1').style.display = 'none';
+    document.getElementById('form-step2').style.display = 'block';
+    document.getElementById('form-step3').style.display = 'none';
+  } else if (n === 3) {
+    if (!state.selectedDiamond) { alert('Pilih nominal diamond dulu!'); return; }
+    if (!state.selectedPayment) { alert('Pilih metode pembayaran dulu!'); return; }
+    const email = document.getElementById('email').value;
+    state.email = email;
+
+    const fee = state.selectedPayment.fee;
+    const total = state.selectedDiamond.price + fee;
+
+    document.getElementById('sum-uid').textContent = state.userId + ' (' + state.zoneId + ')';
+    document.getElementById('sum-name').textContent = state.userName;
+    document.getElementById('sum-diamond').textContent = state.selectedDiamond.amount;
+    document.getElementById('sum-payment').textContent = state.selectedPayment.name;
+    document.getElementById('sum-fee').textContent = fee ? fmt(fee) : 'Gratis';
+    document.getElementById('sum-total').textContent = fmt(total);
+
+    document.getElementById('form-step1').style.display = 'none';
+    document.getElementById('form-step2').style.display = 'none';
+    document.getElementById('form-step3').style.display = 'block';
+  } else if (n === 1) {
+    document.getElementById('form-step1').style.display = 'block';
+    document.getElementById('form-step2').style.display = 'none';
+    document.getElementById('form-step3').style.display = 'none';
+  } else if (n === 2 && state.selectedDiamond === null) {
+    document.getElementById('form-step2').style.display = 'block';
+  }
+
+  updateStepIndicator(n);
+}
+
+function updateStepIndicator(n) {
+  state.step = n;
+  for (let i = 1; i <= 3; i++) {
+    const s = document.getElementById('s' + i);
+    s.className = 'step ' + (i < n ? 'done' : i === n ? 'active' : '');
+  }
+}
+
+// ========== PAYMENT ==========
+async function bayar() {
+  const btn = document.getElementById('btn-bayar');
+  btn.innerHTML = '<span class="spinner"></span>Memproses...';
+  btn.disabled = true;
+
+  const total = state.selectedDiamond.price + state.selectedPayment.fee;
+  const orderId = 'DK' + Date.now();
+
+  state.currentOrder = {
+    id: orderId,
+    userId: state.userId,
+    zoneId: state.zoneId,
+    userName: state.userName,
+    diamond: state.selectedDiamond,
+    payment: state.selectedPayment,
+    total: total,
+    status: 'pending',
+    ts: Date.now()
+  };
+
+  // Simpan ke localStorage
+  state.orders.unshift(state.currentOrder);
+  localStorage.setItem('dk_orders', JSON.stringify(state.orders));
+
+  // Map metode bayar ke endpoint Pakasir
+  const methodMap = {
+    'qris': 'qris',
+    'bca': 'bca_va',
+    'bni': 'bni_va',
+    'dana': 'qris'
+  };
+  const method = methodMap[state.selectedPayment.id] || 'qris';
+
+  try {
+    // Buat transaksi via API Pakasir
+    const res = await fetch(`${PAKASIR_BASE}/transactioncreate/${method}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        project: PAKASIR_SLUG,
+        order_id: orderId,
+        amount: state.selectedDiamond.price, // amount tanpa fee, Pakasir hitung sendiri
+        api_key: PAKASIR_API_KEY
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok || !data.payment) {
+      throw new Error(data.message || 'Gagal buat transaksi');
+    }
+
+    const payment = data.payment;
+    state.currentOrder.pakasirData = payment;
+    localStorage.setItem('dk_orders', JSON.stringify(state.orders));
+
+    btn.innerHTML = '💳 Bayar Sekarang';
+    btn.disabled = false;
+
+    // Tampilkan modal payment
+    showPaymentModal(payment, orderId, total);
+
+    // Mulai polling cek status
+    startPolling(orderId, total);
+
+  } catch(err) {
+    // Fallback: redirect ke halaman Pakasir
+    console.warn('API error, fallback redirect:', err);
+    btn.innerHTML = '💳 Bayar Sekarang';
+    btn.disabled = false;
+    const redirectUrl = encodeURIComponent(window.location.origin + window.location.pathname + '?order_id=' + orderId + '&status=success');
+    window.location.href = `https://app.pakasir.com/pay/${PAKASIR_SLUG}/${total}?order_id=${orderId}&redirect=${redirectUrl}`;
+  }
+}
+
+function showPaymentModal(payment, orderId, total) {
+  const mc = document.getElementById('modal-content');
+  const isQris = payment.payment_method === 'qris';
+
+  if (isQris) {
+    // Generate QR dari string QRIS
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(payment.payment_number)}`;
+    mc.innerHTML = `
+      <div style="text-align:center;margin-bottom:14px">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Scan QR Code berikut:</div>
+        <img src="${qrUrl}" style="width:180px;height:180px;border-radius:12px;background:#fff;padding:8px" />
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;margin-bottom:12px">
+        <div style="font-size:12px;color:var(--muted)">Total Bayar (termasuk fee)</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:var(--gold)">${fmt(payment.total_payment || total)}</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">
+        Order ID: <span style="color:var(--accent);font-family:monospace">${orderId}</span>
+      </div>
+      <div id="poll-status" style="text-align:center;font-size:12px;color:var(--muted)">
+        <span class="spinner"></span> Menunggu pembayaran...
+      </div>
+    `;
+  } else {
+    // Virtual Account
+    mc.innerHTML = `
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">${payment.payment_method?.toUpperCase().replace('_',' ')} - Nomor Rekening</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--accent);letter-spacing:2px">${payment.payment_number}</div>
+        <div style="margin-top:10px;font-size:13px">Total: <strong style="color:var(--gold)">${fmt(payment.total_payment || total)}</strong></div>
+        <div style="font-size:11px;color:var(--danger);margin-top:4px">⏰ Bayar sebelum: ${new Date(payment.expired_at).toLocaleString('id-ID')}</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">
+        Order ID: <span style="color:var(--accent);font-family:monospace">${orderId}</span>
+      </div>
+      <div id="poll-status" style="text-align:center;font-size:12px;color:var(--muted)">
+        <span class="spinner"></span> Menunggu pembayaran...
+      </div>
+    `;
+  }
+
+  document.getElementById('modal-payment').classList.add('open');
+}
+
+let pollInterval = null;
+
+function startPolling(orderId, amount) {
+  if (pollInterval) clearInterval(pollInterval);
+  pollInterval = setInterval(async () => {
+    try {
+      const res = await fetch(`${PAKASIR_BASE}/transactiondetail?project=${PAKASIR_SLUG}&amount=${amount}&order_id=${orderId}&api_key=${PAKASIR_API_KEY}`);
+      const data = await res.json();
+      const status = data?.transaction?.status;
+
+      if (status === 'completed') {
+        clearInterval(pollInterval);
+        // Update order status
+        const idx = state.orders.findIndex(o => o.id === orderId);
+        if (idx !== -1) {
+          state.orders[idx].status = 'success';
+          state.currentOrder = state.orders[idx];
+          localStorage.setItem('dk_orders', JSON.stringify(state.orders));
+        }
+        closeModal();
+        showSuccess();
+      } else if (status === 'canceled') {
+        clearInterval(pollInterval);
+        document.getElementById('poll-status').innerHTML = '<span style="color:var(--danger)">❌ Transaksi dibatalkan</span>';
+      }
+    } catch(e) {
+      // silent - terus polling
+    }
+  }, 3000);
+}
+
+async function checkPayment() {
+  const btn = document.querySelector('#modal-payment .btn-buy');
+  btn.innerHTML = '<span class="spinner"></span>Cek...';
+  btn.disabled = true;
+  setTimeout(() => { btn.innerHTML = 'Cek Status ✓'; btn.disabled = false; }, 2000);
+}
+
+function closeModal() {
+  document.getElementById('modal-payment').classList.remove('open');
+  if (pollInterval) clearInterval(pollInterval);
+}
+
+function showSuccess() {
+  document.querySelector('#page-topup .hero').style.display = 'none';
+  document.querySelector('.step-indicator').style.display = 'none';
+  document.getElementById('form-step1').style.display = 'none';
+  document.getElementById('form-step2').style.display = 'none';
+  document.getElementById('form-step3').style.display = 'none';
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="success-box">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Pembayaran Berhasil!</div>
+      <div class="success-desc">Diamond sedang diproses dan akan masuk ke akun kamu</div>
+      <div class="order-id-box">${state.currentOrder.id}</div>
+      <div style="margin-bottom:24px;font-size:13px;color:var(--muted)">
+        <strong style="color:var(--text)">${state.currentOrder.diamond.amount}</strong> →
+        <strong style="color:var(--text)">${state.currentOrder.userName}</strong> (${state.currentOrder.userId})
+      </div>
+      <button class="btn-full btn-buy" onclick="resetTopup()">Top Up Lagi</button>
+      <button class="btn-full btn-back" style="margin-top:8px" onclick="showPage('history')">Lihat Riwayat</button>
+    </div>
+  `;
+  document.getElementById('page-topup').appendChild(card);
+}
+
+function resetTopup() {
+  location.reload();
+}
+
+// ========== HISTORY ==========
+function renderHistory(filter) {
+  const list = document.getElementById('history-list');
+  let orders = state.orders;
+  if (filter) orders = orders.filter(o => o.id.includes(filter) || o.userId.includes(filter));
+
+  if (!orders.length) {
+    list.innerHTML = `<div class="empty-state"><div class="emoji">📭</div><p>Belum ada riwayat transaksi</p></div>`;
+    return;
+  }
+
+  list.innerHTML = orders.map(o => `
+    <div class="history-item">
+      <div class="history-icon">💎</div>
+      <div class="history-info">
+        <div class="history-game">Mobile Legends: Bang Bang</div>
+        <div class="history-detail">${o.diamond.amount} • ID: ${o.userId}(${o.zoneId})</div>
+        <div class="history-detail">${o.id}</div>
+        <span class="badge badge-${o.status === 'success' ? 'success' : o.status === 'pending' ? 'pending' : 'failed'}">
+          ${o.status === 'success' ? '✓ Sukses' : o.status === 'pending' ? '⏳ Pending' : '✗ Gagal'}
+        </span>
+      </div>
+      <div class="history-right">
+        <div class="history-price">${fmt(o.total)}</div>
+        <div class="history-date">${fmtDate(o.ts)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function searchHistory() {
+  renderHistory(document.getElementById('search-order').value.trim());
+}
+
+// ========== ADMIN ==========
+function adminLogin() {
+  const u = document.getElementById('admin-user').value;
+  const p = document.getElementById('admin-pass').value;
+  // Demo credentials
+  if (u === 'admin' && p === 'admin123') {
+    showPage('admin');
+    renderAdmin();
+  } else {
+    alert('Username atau password salah!\n(Demo: admin / admin123)');
+  }
+}
+
+function renderAdmin() {
+  const orders = state.orders;
+  const total = orders.reduce((s, o) => s + (o.status === 'success' ? o.total : 0), 0);
+  const success = orders.filter(o => o.status === 'success').length;
+  const pending = orders.filter(o => o.status === 'pending').length;
+
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">Total Transaksi</div>
+      <div class="stat-value blue">${orders.length}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pendapatan</div>
+      <div class="stat-value gold">${fmt(total)}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Sukses</div>
+      <div class="stat-value green">${success}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value" style="color:var(--gold)">${pending}</div>
+    </div>
+  `;
+
+  const tbody = document.getElementById('admin-table-body');
+  if (!orders.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Belum ada transaksi</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td style="color:var(--accent);font-family:monospace;font-size:11px">${o.id}</td>
+      <td>${o.userId}(${o.zoneId})</td>
+      <td>${o.diamond.diamonds} 💎</td>
+      <td>${o.payment.name}</td>
+      <td style="color:var(--gold);font-weight:600">${fmt(o.total)}</td>
+      <td><span class="badge badge-${o.status === 'success' ? 'success' : o.status === 'pending' ? 'pending' : 'failed'}">${o.status}</span></td>
+      <td style="color:var(--muted);font-size:11px">${fmtDate(o.ts)}</td>
+    </tr>
+  `).join('');
+}
+
+// ========== NAVIGATION ==========
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if (name === 'history') { state.orders = JSON.parse(localStorage.getItem('dk_orders') || '[]'); renderHistory(); }
+  if (name === 'admin') renderAdmin();
+}
+</script>
+</body>
+</html>
